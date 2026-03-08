@@ -25,7 +25,11 @@
 Concessions made:
 - `is_vegetarian` could be tags in the future for more general categorization
 - No liquibase implementation, can be used for migration files ensuring DB integrity and consistency in production
+- Instructions filter is a straightforward string-matcher, could implement more complex matching methods in the future
+- Skipped creating a middle service layer, went straight for controller (web layer) -> data service  
 
+Assumptions:
+- if an ingredient is in both include and exclude filters, it will be excluded
 
 ### API Design
 - GET /recipes
@@ -66,9 +70,9 @@ Concessions made:
   - Request body
     - ```json
       {
-        "vegetarian": true,
-        "include": ["string"],
-        "exclude": ["string"],
+        "is_vegetarian": true,
+        "include_ingredients": ["string"],
+        "exclude_ingredients": ["string"],
         "servings": 2,
         "instructions": "string"
       }
