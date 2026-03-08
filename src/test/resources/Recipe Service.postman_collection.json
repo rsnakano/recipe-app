@@ -1,0 +1,199 @@
+{
+  "info": {
+    "_postman_id": "98860c92-d6ac-4025-bdf0-f2431509eb05",
+    "name": "Recipe Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34203855",
+    "_collection_link": "https://go.postman.co/collection/34203855-98860c92-d6ac-4025-bdf0-f2431509eb05?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Recipes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:9676/recipes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Recipe by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:9676/recipes/{{recipeId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Caesar Salad\",\n    \"description\": \"Classic caesar salad v2.\",\n    \"servings\": 8,\n    \"instructions\": \"Random instructions here\",\n    \"is_vegetarian\": true,\n    \"ingredients\": [\n        {\n            \"name\": \"lettuce\",\n            \"quantity\": 50,\n            \"unit\": \"grams\"\n        },\n        {\n            \"name\": \"tomatoes\",\n            \"quantity\": 2,\n            \"unit\": \"pieces\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9676/recipes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Recipe",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"description\": \"Classic southern-inspired fried chicken.\",\n    \"servings\": 3,\n    \"instructions\": \"Lorem ipsum ipsum dolor sit amet, consectetur adipiscing elit. Nam auctor dui enim, et eleifend metus posuere ac. Integer sed interdum nunc. Suspendisse porttitor lacinia ultricies. Donec lobortis aliquam porta. Aenean eget eros eget augue rutrum iaculis non eu neque. Aenean id dolor ultricies, blandit lorem in, porta tellus. Praesent tempus, mauris bibendum aliquet lobortis, quam ligula facilisis metus, et consequat nisi ante in nulla. \\n\\n Suspendisse ac orci sollicitudin, sollicitudin neque ac, commodo dui. Nunc tristique erat eu enim placerat, sit amet consequat ex ultricies. Aliquam eleifend, urna nec interdum semper, lorem dolor mattis lectus, quis faucibus metus massa vel ante. Integer pulvinar dolor placerat, tempor lectus ut, eleifend nisl. Etiam pellentesque nec orci vitae malesuada. Ut id nibh non purus pretium lacinia. Nulla semper eros turpis, in mollis nisl sagittis a. Integer id congue massa.\",\n    \"ingredients\": [\n        {\n            \"name\": \"chicken\",\n            \"quantity\": 3,\n            \"unit\": \"pieces\"\n        },\n        {\n            \"name\": \"breading\",\n            \"quantity\": 2,\n            \"unit\": \"cups\"\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9676/recipes/{{recipeId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:9676/recipes/{{recipeId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Recipes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "trace-id",
+            "value": "{{$randomUUID}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"is_vegetarian\": true,\n    \"include_ingredients\": [\"lettuce\"],\n    \"instructions\": \"instructions\",\n    \"servings\": 4.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9676/recipes/search",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9676",
+          "path": [
+            "recipes",
+            "search"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "recipeId",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
